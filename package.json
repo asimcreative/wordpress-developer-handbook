@@ -1,0 +1,32 @@
+{
+  "name": "wordpress-developer-handbook",
+  "version": "1.0.0",
+  "description": "Practical WordPress developer handbook for WordPress 6.6 to 7.2: hooks, custom post types, REST API, block development with block.json, theme.json, security, performance, WP-CLI and WooCommerce hooks.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check.mjs && node scripts/lint-php.mjs && node --test",
+    "check": "node scripts/check.mjs",
+    "lint:php": "node scripts/lint-php.mjs"
+  },
+  "keywords": [
+    "wordpress",
+    "wordpress-development",
+    "wordpress-plugin",
+    "gutenberg",
+    "block-json",
+    "theme-json",
+    "rest-api",
+    "woocommerce"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://github.com/asimcreative/wordpress-developer-handbook#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/wordpress-developer-handbook.git"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
