@@ -5,8 +5,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node scripts/check.mjs && node scripts/lint-php.mjs && node --test",
+    "test": "node scripts/check.mjs && node scripts/check-json.mjs && node scripts/lint-php.mjs && node --test",
     "check": "node scripts/check.mjs",
+    "check:json": "node scripts/check-json.mjs",
     "lint:php": "node scripts/lint-php.mjs"
   },
   "keywords": [
