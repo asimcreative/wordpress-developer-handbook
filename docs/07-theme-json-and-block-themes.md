@@ -10,7 +10,7 @@
 - [A complete theme.json](#a-complete-themejson)
 - [Settings: presets and what users may change](#settings-presets-and-what-users-may-change)
 - [Styles: elements and blocks](#styles-elements-and-blocks)
-- [Generated CSS custom properties](#generated-css-custom-properties)
+- [CSS custom properties from presets](#css-custom-properties-from-presets)
 - [Minimal block theme structure](#minimal-block-theme-structure)
 - [Templates and template parts](#templates-and-template-parts)
 - [Style variations and section styles](#style-variations-and-section-styles)
@@ -176,7 +176,7 @@ Version 3 added `defaultFontSizes` and `defaultSpacingSizes` and changed how the
 - `styles.blocks["core/..."]` targets one block type. It can also contain `elements` for links or headings inside that block only.
 - `styles.css` (and `css` inside a block) accepts custom CSS for cases the schema cannot express, but keep it small.
 
-## Generated CSS custom properties
+## CSS custom properties from presets
 
 Every preset becomes a CSS custom property on `:root`, so your CSS, patterns and blocks can reference the design system instead of hard-coded values.
 
