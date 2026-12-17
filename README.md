@@ -2,12 +2,7 @@
 
 **A practical WordPress development guide for WordPress 6.6 to 7.2**: hooks, custom post types and taxonomies, meta and settings, the REST API, block development with `block.json`, `theme.json` and block themes, security (nonces, escaping, sanitizing), performance, WP-CLI and WooCommerce hooks. Written for developers who build plugins and themes for real client sites, with modern APIs, copy-paste examples and review checklists.
 
-[![CI](https://github.com/asimcreative/wordpress-developer-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/wordpress-developer-handbook/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![WordPress 6.6 to 7.2](https://img.shields.io/badge/WordPress-6.6%20to%207.2-21759B.svg?logo=wordpress&logoColor=white)](https://developer.wordpress.org/)
-[![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777BB4.svg?logo=php&logoColor=white)](https://www.php.net/)
-[![Chapters: 11](https://img.shields.io/badge/chapters-11-success.svg)](#chapters)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![CI](https://github.com/asimcreative/wordpress-developer-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/wordpress-developer-handbook/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![WordPress 6.6 to 7.2](https://img.shields.io/badge/WordPress-6.6%20to%207.2-21759B.svg?logo=wordpress&logoColor=white)](https://developer.wordpress.org/) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777BB4.svg?logo=php&logoColor=white)](https://www.php.net/) [![Chapters: 11](https://img.shields.io/badge/chapters-11-success.svg)](#chapters) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 Every chapter ends with a checklist you can use in code review. Every PHP sample in this handbook passes `php -l`, every `block.json` and `theme.json` sample is validated, and every link and anchor is checked automatically (see [Checks](#checks)).
 
@@ -112,23 +107,17 @@ This runs:
 
 ## FAQ
 
-**Which WordPress versions does this cover?**
-WordPress 6.6 to 7.2. The baseline is 6.6 because it introduced `theme.json` version 3 and section styles. Features from later releases (for example `register_block_template()` in 6.7 or `wp_register_block_types_from_metadata_collection()` in 6.8) are marked with their version.
+**Which WordPress versions does this cover?** WordPress 6.6 to 7.2. The baseline is 6.6 because it introduced `theme.json` version 3 and section styles. Features from later releases (for example `register_block_template()` in 6.7 or `wp_register_block_types_from_metadata_collection()` in 6.8) are marked with their version.
 
-**Is this for classic themes or block themes?**
-Both. Plugins work the same way with either. The theme chapter focuses on block themes and `theme.json`, and explains what classic themes can adopt from it.
+**Is this for classic themes or block themes?** Both. Plugins work the same way with either. The theme chapter focuses on block themes and `theme.json`, and explains what classic themes can adopt from it.
 
-**Why PHP 7.4 syntax when PHP 8.3 is available?**
-Public plugins are still installed on hosts with old PHP versions, and most declare `Requires PHP: 7.4`. Writing samples that run there means you can paste them into any plugin. For a private project on PHP 8.3, use enums, readonly properties and constructor promotion freely.
+**Why PHP 7.4 syntax when PHP 8.3 is available?** Public plugins are still installed on hosts with old PHP versions, and most declare `Requires PHP: 7.4`. Writing samples that run there means you can paste them into any plugin. For a private project on PHP 8.3, use enums, readonly properties and constructor promotion freely.
 
-**Does the WooCommerce chapter work with the block checkout?**
-Yes. It shows the Additional Checkout Fields API for the block checkout and the classic hooks for stores that still use the shortcode checkout, and it points out which hooks only affect the classic one.
+**Does the WooCommerce chapter work with the block checkout?** Yes. It shows the Additional Checkout Fields API for the block checkout and the classic hooks for stores that still use the shortcode checkout, and it points out which hooks only affect the classic one.
 
-**Are the code samples tested?**
-Every PHP sample is linted with `php -l`, and JSON samples are parsed and validated. Linting proves the syntax is valid, not that the code does what the text says, so test samples in a local site before shipping them. Corrections are welcome.
+**Are the code samples tested?** Every PHP sample is linted with `php -l`, and JSON samples are parsed and validated. Linting proves the syntax is valid, not that the code does what the text says, so test samples in a local site before shipping them. Corrections are welcome.
 
-**Can I use this in my team's onboarding docs or training?**
-Yes. The handbook is MIT licensed. Keep the copyright notice and a link back to this repository.
+**Can I use this in my team's onboarding docs or training?** Yes. The handbook is MIT licensed. Keep the copyright notice and a link back to this repository.
 
 ## Contributing
 
