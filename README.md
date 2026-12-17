@@ -2,11 +2,11 @@
 
 **A practical WordPress development guide for WordPress 6.6 to 7.2**: hooks, custom post types and taxonomies, meta and settings, the REST API, block development with `block.json`, `theme.json` and block themes, security (nonces, escaping, sanitizing), performance, WP-CLI and WooCommerce hooks. Written for developers who build plugins and themes for real client sites, with modern APIs, copy-paste examples and review checklists.
 
+[![CI](https://github.com/asimcreative/wordpress-developer-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/wordpress-developer-handbook/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![WordPress 6.6 to 7.2](https://img.shields.io/badge/WordPress-6.6%20to%207.2-21759B.svg?logo=wordpress&logoColor=white)](https://developer.wordpress.org/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777BB4.svg?logo=php&logoColor=white)](https://www.php.net/)
 [![Chapters: 11](https://img.shields.io/badge/chapters-11-success.svg)](#chapters)
-[![PHP samples: php -l](https://img.shields.io/badge/PHP%20samples-php%20--l-brightgreen.svg)](#checks)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 Every chapter ends with a checklist you can use in code review. Every PHP sample in this handbook passes `php -l`, every `block.json` and `theme.json` sample is validated, and every link and anchor is checked automatically (see [Checks](#checks)).
