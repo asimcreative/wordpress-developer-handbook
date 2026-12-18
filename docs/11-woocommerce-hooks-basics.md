@@ -279,19 +279,25 @@ function acme_classic_checkout_fields( array $fields ): array {
 		'class'    => array( 'form-row-wide' ),
 		'priority' => 55,
 	);
+
+	$fields['order']['acme_gift_message'] = array(
+		'type'     => 'textarea',
+		'label'    => __( 'Gift message', 'acme-store' ),
+		'required' => false,
+	);
 	return $fields;
 }
 
-add_action( 'woocommerce_checkout_create_order', 'acme_save_landmark', 10, 2 );
+add_action( 'woocommerce_checkout_create_order', 'acme_save_gift_message', 10, 2 );
 
-function acme_save_landmark( WC_Order $order, array $data ): void {
-	if ( ! empty( $data['billing_landmark'] ) ) {
-		$order->update_meta_data( '_billing_landmark', sanitize_text_field( $data['billing_landmark'] ) );
+function acme_save_gift_message( WC_Order $order, array $data ): void {
+	if ( ! empty( $data['acme_gift_message'] ) ) {
+		$order->update_meta_data( '_acme_gift_message', sanitize_textarea_field( $data['acme_gift_message'] ) );
 	}
 }
 ```
 
-`woocommerce_checkout_create_order` receives the order before it is saved, so you only call `update_meta_data()`; WooCommerce saves it.
+Fields whose key starts with `billing_` or `shipping_` need no save code: the classic checkout stores them as order meta with a leading underscore (`_billing_landmark`) and on the customer's profile (`billing_landmark`). Any other field, such as `acme_gift_message` above, is validated and passed to `woocommerce_checkout_create_order` but not stored unless you save it. That hook receives the order before it is saved, so you only call `update_meta_data()`; WooCommerce saves it.
 
 ## Payment gateways and cash on delivery
 

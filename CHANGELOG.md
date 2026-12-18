@@ -4,7 +4,9 @@ All notable changes to this project are documented in this file. The format foll
 
 ## Unreleased
 
-Nothing yet.
+### Fixed
+
+- WooCommerce chapter: the classic checkout example no longer saves `billing_landmark` by hand (WooCommerce already stores `billing_` and `shipping_` fields as `_billing_landmark` order meta and customer meta); it now shows the save hook for a field that really needs one, an order-notes gift message.
 
 ## 1.0.0 - 2026-12-16
 
