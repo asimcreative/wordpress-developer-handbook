@@ -88,7 +88,8 @@ function acme_events_register_meta(): void {
 
 function acme_events_sanitize_date( $value ): string {
 	$date = DateTimeImmutable::createFromFormat( '!Y-m-d', (string) $value );
-	return $date ? $date->format( 'Y-m-d' ) : '';
+	// Comparing with the input refuses 2026-02-31, which PHP would turn into 2026-03-03.
+	return $date && $date->format( 'Y-m-d' ) === $value ? $value : '';
 }
 ```
 
