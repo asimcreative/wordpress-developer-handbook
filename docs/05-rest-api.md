@@ -61,6 +61,7 @@ function acme_events_register_routes(): void {
 				'city'  => array(
 					'type'              => 'string',
 					'description'       => __( 'City slug, for example karachi.', 'acme-events' ),
+					'validate_callback' => 'rest_validate_request_arg', // Needed next to a sanitize_callback, see below.
 					'sanitize_callback' => 'sanitize_title',
 				),
 				'limit' => array(
@@ -152,9 +153,13 @@ $acme_registration_args = array(
 		'type'              => 'integer',
 		'default'           => 1,
 		'validate_callback' => function ( $value, WP_REST_Request $request, string $param ) {
+			$valid = rest_validate_request_arg( $value, $request, $param );
+			if ( is_wp_error( $valid ) ) {
+				return $valid;
+			}
 			$available = (int) get_post_meta( (int) $request['event_id'], 'acme_event_seats', true );
 			if ( $value > $available ) {
-				return new WP_Error( 'acme_no_seats', __( 'Not enough seats left.', 'acme-events' ), array( 'status' => 409 ) );
+				return new WP_Error( 'acme_no_seats', __( 'Not enough seats left.', 'acme-events' ) );
 			}
 			return true;
 		},
@@ -162,7 +167,17 @@ $acme_registration_args = array(
 );
 ```
 
-A custom `validate_callback` replaces the schema validation for that argument. If you still want the schema checks, call `rest_validate_request_arg( $value, $request, $param )` first inside your callback.
+Adding your own callback changes what WordPress does for you:
+
+| Argument has | Schema check |
+| --- | --- |
+| `type` only | Yes: validated and sanitized by `rest_parse_request_arg()`. |
+| `type` and `validate_callback` | Yes, but after your callback. Your callback gets the raw value, which can still be the wrong type, so call `rest_validate_request_arg( $value, $request, $param )` first, as `seats` does above. |
+| `type` and `sanitize_callback` | **No.** `minimum`, `enum` and even `type` are ignored. Add `'validate_callback' => 'rest_validate_request_arg'` to keep them. |
+
+The last row is easy to miss. With `'type' => 'integer', 'maximum' => 20, 'sanitize_callback' => 'absint'`, a request with `99` passes. With `'type' => 'string', 'sanitize_callback' => 'sanitize_title'`, a request with `?city[]=a` passes an array to `sanitize_title()` and ends in a PHP fatal error instead of a `400` response.
+
+An error from a validation callback always reaches the client as `400 rest_invalid_param`, whatever status you put in the `WP_Error`. To answer with another status, such as `409` for a full event, make that check in the main callback.
 
 ## Permission callbacks
 
@@ -423,7 +438,7 @@ Use `400` for invalid input (WordPress returns it for failed argument validation
 
 - [ ] Every route has a versioned, prefixed namespace and an explicit `permission_callback`.
 - [ ] Permission callbacks check capabilities on the specific object, not roles.
-- [ ] Every argument has a `type` and constraints (`enum`, `minimum`, `maxLength`, `format`, `pattern`).
+- [ ] Every argument has a `type` and constraints (`enum`, `minimum`, `maxLength`, `format`, `pattern`), plus `rest_validate_request_arg` when it also has a `sanitize_callback`.
 - [ ] Responses return only the fields clients need; requests use `_fields`.
 - [ ] Errors are `WP_Error` objects with the right HTTP status and no internal details.
 - [ ] Front-end scripts use cookie auth with the `wp_rest` nonce; scripts and apps use Application Passwords over HTTPS.

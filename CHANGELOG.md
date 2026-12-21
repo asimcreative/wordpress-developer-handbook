@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Fixed
 
 - WooCommerce chapter: the classic checkout example no longer saves `billing_landmark` by hand (WooCommerce already stores `billing_` and `shipping_` fields as `_billing_landmark` order meta and customer meta); it now shows the save hook for a field that really needs one, an order-notes gift message.
+- REST API chapter: it said a custom `validate_callback` replaces the schema validation. It does not; a custom `sanitize_callback` does. The first example had exactly that problem, so `?city[]=a` ended in a PHP fatal error; it validates the type now. A table shows which combination of callbacks keeps the schema checks. The "not enough seats" example no longer sets status `409`, because WordPress answers every failed validation with `400`.
 
 ## 1.0.0 - 2026-12-16
 
