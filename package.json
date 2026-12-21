@@ -1,6 +1,6 @@
 {
   "name": "wordpress-developer-handbook",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Practical WordPress developer handbook for WordPress 6.6 to 7.2: hooks, custom post types, REST API, block development with block.json, theme.json, security, performance, WP-CLI and WooCommerce hooks.",
   "private": true,
   "type": "module",
