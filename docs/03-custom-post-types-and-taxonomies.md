@@ -212,7 +212,7 @@ $acme_events = new WP_Query(
 		'meta_query'             => array(
 			array(
 				'key'     => 'acme_event_date',
-				'value'   => gmdate( 'Y-m-d' ),
+				'value'   => wp_date( 'Y-m-d' ), // Today in the site's timezone, not in UTC.
 				'compare' => '>=',
 				'type'    => 'DATE',
 			),
@@ -236,7 +236,7 @@ if ( $acme_events->have_posts() ) {
 			esc_url( get_permalink() ),
 			esc_html( get_the_title() ),
 			esc_attr( get_post_meta( get_the_ID(), 'acme_event_date', true ) ),
-			esc_html( wp_date( get_option( 'date_format' ), strtotime( get_post_meta( get_the_ID(), 'acme_event_date', true ) ) ) )
+			esc_html( mysql2date( get_option( 'date_format' ), get_post_meta( get_the_ID(), 'acme_event_date', true ) ) )
 		);
 	}
 	echo '</ul>';
@@ -249,6 +249,7 @@ Rules of thumb for `WP_Query`:
 - Always set `posts_per_page`. Never use `-1` on content that can grow; paginate or cap it.
 - Add `no_found_rows => true` when you do not paginate, and `fields => 'ids'` when you only need IDs.
 - Store dates as `Y-m-d` or `Y-m-d H:i:s` strings (or Unix timestamps with `type => NUMERIC`) so they sort and compare correctly.
+- Print a stored date with `mysql2date()`, not with `wp_date( $format, strtotime( $date ) )`. `strtotime()` reads `2026-12-16` as midnight UTC and `wp_date()` converts it to the site's timezone, so a site in New York shows December 15.
 - Meta queries on large sites are slow because `meta_value` is not indexed. For filters used on every page view, prefer a taxonomy.
 - Use `get_posts()` for simple lists; it sets `suppress_filters => true` and `no_found_rows => true` for you.
 - Never use `query_posts()`. It replaces the main query and breaks pagination and conditional tags.

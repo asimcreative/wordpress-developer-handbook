@@ -218,7 +218,7 @@ $acme_label = '' !== $attributes['label'] ? $attributes['label'] : __( 'Date', '
 	<p>
 		<strong><?php echo esc_html( $acme_label ); ?>:</strong>
 		<?php if ( $acme_date ) : ?>
-			<time datetime="<?php echo esc_attr( $acme_date ); ?>"><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $acme_date ) ) ); ?></time>
+			<time datetime="<?php echo esc_attr( $acme_date ); ?>"><?php echo esc_html( mysql2date( get_option( 'date_format' ), $acme_date ) ); ?></time>
 		<?php else : ?>
 			<?php esc_html_e( 'To be announced', 'acme-events' ); ?>
 		<?php endif; ?>
@@ -282,13 +282,15 @@ The Interactivity API (WordPress 6.5+) is the standard way to add front-end inte
 <?php
 defined( 'ABSPATH' ) || exit;
 
-$acme_target = strtotime( $attributes['date'] ?? '' );
+// "2027-01-10 18:00" means 18:00 where the site is. strtotime() would read it as UTC.
+$acme_date   = $attributes['date'] ?? '';
+$acme_target = '' !== $acme_date ? date_create_immutable( $acme_date, wp_timezone() ) : false;
 if ( ! $acme_target ) {
 	return;
 }
 
 $acme_context = array(
-	'target' => $acme_target * 1000, // Milliseconds for JavaScript.
+	'target' => $acme_target->getTimestamp() * 1000, // Milliseconds for JavaScript.
 	'label'  => '',
 );
 ?>
